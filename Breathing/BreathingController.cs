@@ -10,6 +10,11 @@ namespace BreathFX.Breathing
     {
         private const float LowStaminaDrainPenalty = 0.75f;
         private const float LowStaminaRecoveryPenalty = 0.65f;
+        private const int NoMovementReleaseFrame = -1;
+
+        private static int _movementReleaseFrame = NoMovementReleaseFrame;
+        private static MovementContext _movementReleaseContext;
+        private static int _holdGetterSuppressionDepth;
 
         private Physical _physical;
         private Player _player;
@@ -85,6 +90,46 @@ namespace BreathFX.Breathing
             FreezeOxygen();
         }
 
+        internal static bool HoldingBreathGetterSuppressed => _holdGetterSuppressionDepth > 0;
+
+        internal static void BeginHoldGetterSuppression()
+        {
+            _holdGetterSuppressionDepth++;
+        }
+
+        internal static void EndHoldGetterSuppression()
+        {
+            if (_holdGetterSuppressionDepth > 0)
+            {
+                _holdGetterSuppressionDepth--;
+            }
+        }
+
+        internal static void MarkMovementRelease(MovementContext movementContext)
+        {
+            if (movementContext == null)
+            {
+                return;
+            }
+
+            _movementReleaseFrame = Time.frameCount;
+            _movementReleaseContext = movementContext;
+        }
+
+        private bool ConsumeMovementRelease()
+        {
+            if (_player == null
+                || _movementReleaseFrame != Time.frameCount
+                || _movementReleaseContext != _player.MovementContext)
+            {
+                return false;
+            }
+
+            _movementReleaseFrame = NoMovementReleaseFrame;
+            _movementReleaseContext = null;
+            return true;
+        }
+
         internal void SetHoldRequested(bool enable)
         {
             if (!Settings.Enabled.Value)
@@ -94,6 +139,12 @@ namespace BreathFX.Breathing
 
             if (!enable)
             {
+                // EFT's IdlePlayerState.Exit releases breath even if aiming (for no reason), so we prevent that.
+                if (Settings.KeepHoldingWhileMoving.Value && ConsumeMovementRelease())
+                {
+                    return;
+                }
+
                 bool manualRelease = !_autoHoldActive && _holdRequested;
                 if (manualRelease && _physical != null && !_physical.Sprinting)
                 {

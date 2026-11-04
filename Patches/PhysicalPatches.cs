@@ -51,7 +51,9 @@ namespace BreathFX.Patches
         {
             if (BreathingManager.TryGet(__instance, out BreathingController controller) && controller.IsActive)
             {
-                __result = controller.IsHolding;
+                // Hide the hold from MovePlayerState.Enter
+                __result = !BreathingController.HoldingBreathGetterSuppressed && controller.IsHolding;
+                
                 return false;
             }
 

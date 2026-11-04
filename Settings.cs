@@ -12,6 +12,7 @@ namespace BreathFX
         internal static ConfigEntry<float> MinStartBreath;
         internal static ConfigEntry<float> AudibleBreathThreshold;
         internal static ConfigEntry<bool> ReleaseOnSprint;
+        internal static ConfigEntry<bool> KeepHoldingWhileMoving;
         internal static ConfigEntry<bool> AutoHoldOnScope;
         internal static ConfigEntry<bool> AutoHoldAssaultRifles;
         internal static ConfigEntry<bool> AutoHoldDmrs;
@@ -60,6 +61,9 @@ namespace BreathFX
 
             ReleaseOnSprint = config.Bind("Breathing", "Release While Sprinting", true,
                 "Automatically stop holding breath while sprinting. Not recommended to turn off, due this being more of a bug fix, rather the feature.");
+
+            KeepHoldingWhileMoving = config.Bind("Breathing", "Keep Holding While Moving", true,
+                "Keep holding your breath when you start moving while still aiming down sights. Enable this to preserve the hold until you release the breath key or stop aiming.");
 
             AutoHoldOnScope = config.Bind("Breathing", "Auto Hold On Scope", true,
                 "Automatically hold breath while aiming down sights. The weapon-type options below choose which weapons trigger it.");
