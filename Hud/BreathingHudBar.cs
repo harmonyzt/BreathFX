@@ -97,25 +97,20 @@ namespace BreathFX.Hud
             gameObject.SetActive(true);
 
             _exhaustedSprite = panel._exhaustedFillSprite;
-            _fillSprite = panel._defaultFillSpriteForHands != null
-                ? panel._defaultFillSpriteForHands
-                : panel._defaultFillSprite;
+            _fillSprite = panel._defaultFillSpriteForHands != null ? panel._defaultFillSpriteForHands : panel._defaultFillSprite;
 
             if (_fillSprite == null)
             {
                 _fillSprite = CreateFallbackSprite();
             }
 
-            ResolveNativeParts(reference, out RectTransform nativeBar, out Image nativeBackground,
-                out Image nativeFill);
+            ResolveNativeParts(reference, out RectTransform nativeBar, out Image nativeBackground, out Image nativeFill);
             _fillColor = ConfiguredFillColor();
             _exhaustedFillColor = nativeFill != null ? nativeFill.color : Color.white;
 
             ConfigureLayout(reference, nativeBar);
 
-            Sprite backgroundSprite = nativeBackground != null && nativeBackground.sprite != null
-                ? nativeBackground.sprite
-                : _fillSprite;
+            Sprite backgroundSprite = nativeBackground != null && nativeBackground.sprite != null ? nativeBackground.sprite : _fillSprite;
 
             Color backgroundColor = nativeBackground != null ? nativeBackground.color : Color.white;
             Image.Type backgroundType = nativeBackground != null ? nativeBackground.type : Image.Type.Simple;
@@ -146,18 +141,13 @@ namespace BreathFX.Hud
             UpdateVisuals();
         }
 
-        private static void ResolveNativeParts(
-            RectTransform reference,
-            out RectTransform nativeBar,
-            out Image nativeBackground,
-            out Image nativeFill)
+        private static void ResolveNativeParts(RectTransform reference, out RectTransform nativeBar, out Image nativeBackground, out Image nativeFill)
         {
             nativeBar = reference != null ? reference.parent as RectTransform : null;
             nativeBackground = nativeBar != null ? nativeBar.GetComponent<Image>() : null;
             nativeFill = reference != null ? reference.GetComponent<Image>() : null;
 
-            if (reference == null ||
-                (nativeBackground != null && nativeFill != null && nativeFill.type == Image.Type.Filled))
+            if (reference == null || (nativeBackground != null && nativeFill != null && nativeFill.type == Image.Type.Filled))
             {
                 return;
             }
@@ -225,8 +215,7 @@ namespace BreathFX.Hud
             target.localRotation = source.localRotation;
         }
 
-        private Image EnsureImage(Transform parent, string name, Color color, Sprite sprite, Image.Type type,
-            int fillOrigin)
+        private Image EnsureImage(Transform parent, string name, Color color, Sprite sprite, Image.Type type, int fillOrigin)
         {
             Transform existing = parent.Find(name);
             if (existing == null && parent != transform)
@@ -268,6 +257,7 @@ namespace BreathFX.Hud
             rect.anchorMax = Vector2.one;
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
+
             return image;
         }
 
@@ -300,8 +290,7 @@ namespace BreathFX.Hud
             }
 
             float breath = Mathf.Clamp01(controller.Breath);
-            bool exhausted = controller.IsGasping
-                             || breath <= Mathf.Clamp01(Settings.ExhaustedBarThreshold.Value);
+            bool exhausted = controller.IsGasping || breath <= Mathf.Clamp01(Settings.ExhaustedBarThreshold.Value);
             SetFillSprite(exhausted && _exhaustedSprite != null ? _exhaustedSprite : _fillSprite);
             _fill.fillAmount = breath;
             _fill.color = exhausted ? _exhaustedFillColor : _fillColor;
@@ -316,10 +305,7 @@ namespace BreathFX.Hud
             }
 
             _cachedColorHex = hex;
-            _cachedColor = !string.IsNullOrWhiteSpace(hex)
-                           && ColorUtility.TryParseHtmlString(hex.Trim(), out Color parsed)
-                ? parsed
-                : DefaultFillColor;
+            _cachedColor = !string.IsNullOrWhiteSpace(hex) && ColorUtility.TryParseHtmlString(hex.Trim(), out Color parsed) ? parsed : DefaultFillColor;
             return _cachedColor;
         }
 
@@ -334,10 +320,7 @@ namespace BreathFX.Hud
         private static Sprite CreateFallbackSprite()
         {
             Texture2D texture = Texture2D.whiteTexture;
-            return Sprite.Create(
-                texture,
-                new Rect(0f, 0f, texture.width, texture.height),
-                new Vector2(0.5f, 0.5f));
+            return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
         }
     }
 }

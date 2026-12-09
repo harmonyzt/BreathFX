@@ -53,7 +53,7 @@ namespace BreathFX.Patches
             {
                 // Hide the hold from MovePlayerState.Enter
                 __result = !BreathingController.HoldingBreathGetterSuppressed && controller.IsHolding;
-                
+
                 return false;
             }
 
@@ -67,9 +67,7 @@ namespace BreathFX.Patches
         [HarmonyPrefix]
         private static bool Prefix(PhysicalBase __instance, ref bool __result)
         {
-            if (__instance is Physical physical
-                && BreathingManager.TryGet(physical, out BreathingController controller)
-                && controller.IsActive)
+            if (__instance is Physical physical && BreathingManager.TryGet(physical, out BreathingController controller) && controller.IsActive)
             {
                 __result = controller.IsAudible;
                 return false;

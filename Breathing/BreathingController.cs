@@ -37,8 +37,7 @@ namespace BreathFX.Breathing
         internal bool IsActive => Settings.Enabled.Value && isActiveAndEnabled && _physical != null && _player != null;
 
         // Mirror stamina exhaustion here as well
-        internal bool IsAudible => IsActive && !IsHolding
-                                            && (IsGasping || Breath <= AudibleBreathThreshold || StaminaExhausted);
+        internal bool IsAudible => IsActive && !IsHolding && (IsGasping || Breath <= AudibleBreathThreshold || StaminaExhausted);
 
         private static float MinStartBreath => Mathf.Clamp01(Settings.MinStartBreath.Value);
         private static float AudibleBreathThreshold => Mathf.Clamp01(Settings.AudibleBreathThreshold.Value);
@@ -52,8 +51,7 @@ namespace BreathFX.Breathing
                     return false;
                 }
 
-                return _physical.StaminaParameters.StaminaExhaustionStartsBreathSound
-                       && _physical.Stamina.Exhausted;
+                return _physical.StaminaParameters.StaminaExhaustionStartsBreathSound && _physical.Stamina.Exhausted;
             }
         }
 
@@ -118,9 +116,7 @@ namespace BreathFX.Breathing
 
         private bool ConsumeMovementRelease()
         {
-            if (_player == null
-                || _movementReleaseFrame != Time.frameCount
-                || _movementReleaseContext != _player.MovementContext)
+            if (_player == null || _movementReleaseFrame != Time.frameCount || _movementReleaseContext != _player.MovementContext)
             {
                 return false;
             }
@@ -318,10 +314,7 @@ namespace BreathFX.Breathing
                 _autoHoldSuppressed = false;
             }
 
-            bool eligible = Settings.AutoHoldOnScope.Value
-                            && aiming
-                            && !_autoHoldSuppressed
-                            && IsAutoHoldWeapon();
+            bool eligible = Settings.AutoHoldOnScope.Value && aiming && !_autoHoldSuppressed && IsAutoHoldWeapon();
             if (eligible)
             {
                 if (_autoHoldActive || _holdRequested)
@@ -350,9 +343,7 @@ namespace BreathFX.Breathing
 
         private bool IsAutoHoldWeapon()
         {
-            Player.FirearmController firearm = _player != null
-                ? _player.HandsController as Player.FirearmController
-                : null;
+            Player.FirearmController firearm = _player != null ? _player.HandsController as Player.FirearmController : null;
 
             if (firearm == null)
             {

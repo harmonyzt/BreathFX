@@ -5,8 +5,7 @@ namespace BreathFX.Breathing
 {
     internal static class BreathingManager
     {
-        private static readonly Dictionary<Physical, BreathingController> Controllers =
-            new Dictionary<Physical, BreathingController>();
+        private static readonly Dictionary<Physical, BreathingController> Controllers = new Dictionary<Physical, BreathingController>();
 
         internal static void Register(Physical physical, BreathingController controller)
         {

@@ -10,10 +10,7 @@ namespace BreathFX.Patches
         [HarmonyPrefix]
         private static void Prefix(IdlePlayerState __instance)
         {
-            if (!Settings.Enabled.Value
-                || !Settings.KeepHoldingWhileMoving.Value
-                || __instance.MovementContext == null
-                || !__instance.MovementContext.IsHoldingBreath())
+            if (!Settings.Enabled.Value || !Settings.KeepHoldingWhileMoving.Value || __instance.MovementContext == null || !__instance.MovementContext.IsHoldingBreath())
             {
                 return;
             }

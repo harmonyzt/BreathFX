@@ -1,31 +1,34 @@
 using BepInEx;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using BreathFX.Audio;
 using HarmonyLib;
 
 namespace BreathFX
 {
-    [BepInPlugin(Guid, "BreathFX", "1.0.2")]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(Guid, "BreathFX", "2.0.0")]
+    [BepInDependency("com.eft.effectmanager")]
+    public class Plugin : BasePlugin
     {
         public const string Guid = "com.harmonyzt.BreathFX";
 
         internal static Plugin Instance { get; private set; }
-        internal static ManualLogSource Log { get; private set; }
+        public static ManualLogSource LOGSource;
+        internal new static readonly ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource("BreathFX");
 
         private Harmony _harmony;
 
-        private void Awake()
+        public override void Load()
         {
             Instance = this;
-            Log = Logger;
+            LOGSource = Log;
 
             Settings.Bind(Config);
 
             _harmony = new Harmony(Guid);
             _harmony.PatchAll(typeof(Plugin).Assembly);
 
-            Logger.LogInfo("BreathFX loaded!");
+            LOGSource.LogInfo("BreathFX loaded!");
         }
 
         private void OnDestroy()

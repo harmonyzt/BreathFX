@@ -10,9 +10,7 @@ namespace BreathFX.Patches
         [HarmonyPrefix]
         private static bool Prefix(BreathEffector __instance, float deltaTime)
         {
-            if (__instance.Physical is Physical physical
-                && BreathingManager.TryGet(physical, out BreathingController controller)
-                && controller.IsActive
+            if (__instance.Physical is Physical physical && BreathingManager.TryGet(physical, out BreathingController controller) && controller.IsActive
                 && CustomBreathProcessor.TryProcess(__instance, controller, deltaTime))
             {
                 return false;

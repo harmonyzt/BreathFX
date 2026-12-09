@@ -26,21 +26,10 @@ namespace BreathFX.Breathing
                 return false;
             }
 
-            if (breath.BreathParams == null
-                || breath.BreathParams.AmplitudeCurve == null
-                || breath.BreathParams.Delay == null
-                || breath.BreathParams.Hardness == null
-                || breath._handsRotationSpring == null
-                || breath._shotEffector == null
-                || breath._shotEffector.CurrentRecoilEffect == null
-                || breath.StaminaLevel == null
-                || breath.YRandom == null
-                || breath.XRandom == null
-                || breath.TremorXRandom == null
-                || breath.TremorYRandom == null
-                || breath.TremorZRandom == null
-                || breath.HipXRandom == null
-                || breath.HipZRandom == null)
+            if (breath.BreathParams == null || breath.BreathParams.AmplitudeCurve == null || breath.BreathParams.Delay == null || breath.BreathParams.Hardness == null
+                || breath._handsRotationSpring == null || breath._shotEffector == null || breath._shotEffector.CurrentRecoilEffect == null || breath.StaminaLevel == null
+                || breath.YRandom == null || breath.XRandom == null || breath.TremorXRandom == null || breath.TremorYRandom == null || breath.TremorZRandom == null
+                || breath.HipXRandom == null || breath.HipZRandom == null)
             {
                 return false;
             }
@@ -65,9 +54,7 @@ namespace BreathFX.Breathing
                 }
                 else
                 {
-                    mountingMultiplier = breath.IsBipodUsed
-                        ? breath.BipodOutOfBreathMultiplier
-                        : breath.MountingHorizontalOutOfBreathMultiplier;
+                    mountingMultiplier = breath.IsBipodUsed ? breath.BipodOutOfBreathMultiplier : breath.MountingHorizontalOutOfBreathMultiplier;
                 }
             }
             else
@@ -96,9 +83,7 @@ namespace BreathFX.Breathing
             else
             {
                 float breathLevel = Mathf.Clamp01(controller.Breath);
-                float curveValue = breath._lackOfOxygenStrength != null
-                    ? Mathf.Clamp01(breath._lackOfOxygenStrength.Evaluate(breathLevel))
-                    : breathLevel;
+                float curveValue = breath._lackOfOxygenStrength != null ? Mathf.Clamp01(breath._lackOfOxygenStrength.Evaluate(breathLevel)) : breathLevel;
 
                 float aimLimit = breath.IsAiming ? 0.75f : 1f;
                 breath._breathIntensity = Mathf.Clamp(Mathf.Lerp(4f, aimLimit, curveValue), 1f, 1.5f) * intensityMultiplier;
@@ -120,21 +105,15 @@ namespace BreathFX.Breathing
 
             float yValue = breath.YRandom.GetValue(deltaTime);
             float xValue = breath.XRandom.GetValue(deltaTime);
-            breath._handsRotationSpring.AddAcceleration(
-                new Vector3(
-                    Mathf.Max(0f, 0f - yValue) * (1f - staminaLevel) * 2f,
-                    yValue,
-                    xValue) * (breath._shakeIntensity * intensityMultiplier));
+            breath._handsRotationSpring.AddAcceleration(new Vector3(Mathf.Max(0f, 0f - yValue) * (1f - staminaLevel) * 2f, yValue, xValue)
+                                                        * (breath._shakeIntensity * intensityMultiplier));
 
             Vector3 recoilOffset;
             if (!tremorEnabled)
             {
                 recoilOffset = breath.IsAiming
                     ? Vector3.zero
-                    : new Vector3(
-                        breath.HipXRandom.GetValue(deltaTime),
-                        0f,
-                        breath.HipZRandom.GetValue(deltaTime)) * (intensityMultiplier * breath.HipPenalty);
+                    : new Vector3(breath.HipXRandom.GetValue(deltaTime), 0f, breath.HipZRandom.GetValue(deltaTime)) * (intensityMultiplier * breath.HipPenalty);
             }
             else
             {
@@ -151,10 +130,8 @@ namespace BreathFX.Breathing
             }
 
             Vector3 currentOffset = breath._shotEffector.CurrentRecoilEffect.HandRotationRecoilEffect.Offset;
-            breath._shotEffector.CurrentRecoilEffect.HandRotationRecoilEffect.Offset =
-                Vector3.SqrMagnitude(recoilOffset - currentOffset) > 0.01f
-                    ? Vector3.Lerp(currentOffset, recoilOffset, 0.1f)
-                    : recoilOffset;
+            breath._shotEffector.CurrentRecoilEffect.HandRotationRecoilEffect.Offset
+                = Vector3.SqrMagnitude(recoilOffset - currentOffset) > 0.01f ? Vector3.Lerp(currentOffset, recoilOffset, 0.1f) : recoilOffset;
 
             breath._processors[0].ProcessRaw(breath._breathFrequency, breath._breathIntensity);
             breath._processors[1].ProcessRaw(breath._breathFrequency, breath._breathIntensity * breath._cameraSensetivity);
@@ -163,4 +140,3 @@ namespace BreathFX.Breathing
         }
     }
 }
-
