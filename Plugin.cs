@@ -5,7 +5,8 @@ using HarmonyLib;
 
 namespace BreathFX
 {
-    [BepInPlugin(Guid, "BreathFX", "1.0.2")]
+    [BepInPlugin(Guid, "BreathFX", "1.1.0")]
+    [BepInDependency("com.eft.effectmanager")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "com.harmonyzt.BreathFX";
